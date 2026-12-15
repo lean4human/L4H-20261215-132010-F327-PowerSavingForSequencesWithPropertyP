@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-132010-F327-PowerSavingForSequencesWithPropertyP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc",
+      "source": {
+        "revision": "2a70ef9def414651b1cfa2bb573ed19c7e0cb7a7",
+        "path": "README.md",
+        "sha256": "fb772de950eb28d19a9f13c60d57eb43d0a7b7552feed49553746d1279f12824",
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The conjecture is the sentence beginning “Also, probably” on p. 98, with absolute constants specified in the footnote on p. 97.",
+        "prior_credit": "Erdős and Sárközy proposed the bound in 1970. The Google DeepMind prover agent produced a Lean disproof in 2026. Moritz Firsching authored the cited commit."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, put $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Is there a real constant $\\delta>0$, independent of $A$, such that for every $A$ satisfying the assumptions, $A(N)<N^{1-\\delta}$ for infinitely many $N$?",
+          "title": "A power saving along infinitely many cutoffs for Property P sequences (Erdős Problem 12)",
+          "value": "This records the original uniform exponent claim and lets a proof or a counterexample address the same quantifier order and infinitely many cutoffs."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。是否存在一个与 $A$ 无关的实常数 $\\delta>0$，使得对每个满足假设的 $A$，都有无穷多个 $N$ 满足 $A(N)<N^{1-\\delta}$？",
+          "title": "性质 P 序列在无穷多个截断点上的幂次节省（埃尔德什第 12 题）",
+          "value": "该命题固定原猜想中对所有序列统一选取指数的量词顺序，并要求存在无穷多个截断点。形式化可验证这个命题的证明或否证。"
+        }
+      }
+    }
+  }
 }
