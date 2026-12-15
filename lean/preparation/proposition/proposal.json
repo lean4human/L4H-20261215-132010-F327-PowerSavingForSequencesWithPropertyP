@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be an infinite set of positive integers.",
+      "id": "sequence-domain",
+      "lean_fragment": "∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for any $a,b,c\\in A$ with $a<b<c$, the integer $a$ does not divide $b+c$.",
+      "id": "property-P",
+      "lean_fragment": "(∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, put $A(N)=|A\\cap\\{1,\\ldots,N\\}|$.",
+      "id": "cutoff-count",
+      "lean_fragment": "((A ∩ Set.Icc 1 N).ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $\\delta>0$, independent of $A$, such that for every $A$ satisfying the assumptions,",
+      "id": "uniform-exponent",
+      "lean_fragment": "∃ δ : ℝ, 0 < δ ∧\n  ∀ A : Set ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A(N)<N^{1-\\delta}$ for infinitely many $N$?",
+      "id": "unbounded-cutoffs",
+      "lean_fragment": "{N : ℕ | 0 < N ∧\n      ((A ∩ Set.Icc 1 N).ncard : ℝ) < (N : ℝ) ^ (1 - δ)}.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5682e0c1afcc69eb3a741499048a5494347fc203",
+  "reading": {
+    "en": {
+      "contribution": "The entry records the original question in terms of counts at positive integer cutoffs. It preserves the choice of one exponent saving for all admissible sets, and it identifies the later construction that defeats each proposed saving at every sufficiently large cutoff.",
+      "credit": "Paul Erdős and András Sárközy posed the conjecture in 1970. The Google DeepMind prover agent produced the later Lean disproof, and Moritz Firsching authored the April 2026 commit that records it.",
+      "motivation": "Erdős and Sárközy proved that every infinite sequence with Property P has density zero. They then asked whether one exponent saving could give a stronger bound at arbitrarily large cutoffs of every such sequence.",
+      "statement": "For each positive integer $N$, put $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Is there a real constant $\\delta>0$, independent of $A$, such that for every $A$ satisfying the assumptions, $A(N)<N^{1-\\delta}$ for infinitely many $N$?",
+      "title": "A power saving along infinitely many cutoffs for Property P sequences (Erdős Problem 12)"
+    },
+    "zh": {
+      "contribution": "本条目用正整数截点上的计数记录原问，保留对所有合格集合统一选择幂次节省的要求，并定位了后来给出的反例构造。对于每个拟议的节省，反例都会在所有充分大的截点上使该界失效。",
+      "credit": "Paul Erdős 与 András Sárközy 于一九七〇年提出猜想。Google DeepMind 的证明代理给出了后来的 Lean 否证，Moritz Firsching 是二〇二六年四月相应提交的作者。",
+      "motivation": "埃尔德什与萨尔科齐证明，每个具有性质 P 的无限序列的自然密度都是零。他们随后追问，能否选用同一个幂次节省，使每个这样的序列都在任意大的截点上满足更强的计数界。",
+      "statement": "对每个正整数 $N$，记 $A(N)=|A\\cap\\{1,\\ldots,N\\}|$。是否存在一个与 $A$ 无关的实常数 $\\delta>0$，使得对每个满足假设的 $A$，都有无穷多个 $N$ 满足 $A(N)<N^{1-\\delta}$？",
+      "title": "性质 P 序列在无穷多个截断点上的幂次节省（埃尔德什第 12 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-132010-F327-PowerSavingForSequencesWithPropertyP",
+  "review_scope": {
+    "boundary_cases": "N=0 在冻结目标的截点集合之外。N=1 时右端为 1。严格不等式排除等号。在同一正整数截点，两种计数仅在截点属于 A 时相差 1。δ≥1 时右端对 N≥1 至多为 1，每个无限正整数集合的计数最终至少为 1。若把 x 当实数，无界是此处的渐近含义。",
+    "correspondence": {
+      "conclusion": "存在统一的实数 δ>0，使每个满足假设的 A 的严格不等式 C_A(N)<N^(1−δ) 在无界的正整数截点上成立。Lean 用满足严格不等式及 0<N 的自然数子集的无限性表达。",
+      "correspondence": "冻结英文与中文均保留正整数截点、同一严格幂界、统一指数及每个集合各自的无界截点。原刊的严格端点与冻结稿的闭端点通过相邻整数和缩小正节省互相推出，非正初项带来的固定计数偏移同样可吸收。",
+      "definitions": "记 S_A(x)=#{ a∈A | a<x } 为印刷第 97 页严格计数，C_A(N)=|A∩{1,…,N}| 为中英文冻结稿计数。Lean 用自然数闭区间的交集、有限基数和实数强制转换实现 C_A。",
+      "hypotheses": "原刊严格递增整数序列对应其值域。冻结稿和 Lean 要求自然数集合无限且逐项正，三个不同成员排序为 a<b<c 时要求 a∤b+c。两个较大项互换保持加法及整除判定。",
+      "reviewer": "site-review-DfjJdawHL1cC3E2g39LSvfc6T5-Vq5Da0aDVlwUdbL4",
+      "scope": "来源审核覆盖 1970 年印刷第 98 页的幂次节省猜想、印刷第 97 页所需定义及固定上游第二问的否证。自然密度定理提供提问背景。",
+      "source_statement": "印刷第 98 页在性质 P 的讨论中另起一句 “Also, probably, A(x) < x^(1−c₁) for infinitely many x.”，印刷第 97 页脚注将 c₁ 约定为适当的正绝对常数。"
+    },
+    "dependencies": "原刊印刷第 97 页提供计数定义、性质 P 和正绝对常数约定，第 98 页提供所审核的猜想及例子。形式目标用 Mathlib 的自然数、实数、集合有限基数、实数幂及集合无限性。已知解答对应固定上游第 33–35、678–727、740–749 行及官方目录对该提交的登记。",
+    "domains": "A 为无限正整数集合，a、b、c、N 是自然数，N≥1，计数取有限自然数基数并嵌入实数，δ 取正实数，幂为正底的实数幂。原刊实数截点的无界读法及整数截点读法均可通过 n=⌈x⌉−1 归到冻结目标。",
+    "nonvacuity": "取 A 为所有模 4 余 3 的素数的平方。若这类素数只有 p₁,…,pₖ，则 4p₁⋯pₖ−1 的某个素因子也模 4 余 3，且不在表中。若较小素数的平方整除两个较大素数平方的和，模该较小素数约去一个非零平方会得到 −1 是平方剩余。该素数模 4 余 3 时，费马小定理排除这一情形。 对该类以及任意无限正整数集合，有限初始计数不决定任意大截点的结论。固定否证还为每个候选节省给出集合见证。",
+    "preparer": "site-publication-5682e0c1afcc69eb3a741499048a5494347fc203",
+    "reviewer": "site-review-DfjJdawHL1cC3E2g39LSvfc6T5-Vq5Da0aDVlwUdbL4",
+    "source_sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478",
+    "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "András Sárközy"
+    ],
+    "locator": "Printed pp. 97–98. Property P is defined on p. 97. The conjecture is the sentence beginning “Also, probably” on p. 98, with absolute constants specified in the footnote on p. 97.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Sárközy proposed the bound in 1970. The Google DeepMind prover agent produced a Lean disproof in 2026. Moritz Firsching authored the cited commit.",
+    "revision": "5682e0c1afcc69eb3a741499048a5494347fc203",
+    "sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478"
+  },
+  "source_digest": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478",
+  "sources": {
+    "README.md": {
+      "sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ δ : ℝ, 0 < δ ∧\n  ∀ A : Set ℕ,\n    A.Infinite →\n    (∀ a ∈ A, 0 < a) →\n    (∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a < b → b < c → ¬ (a ∣ b + c)) →\n    {N : ℕ | 0 < N ∧\n      ((A ∩ Set.Icc 1 N).ncard : ℝ) < (N : ℝ) ^ (1 - δ)}.Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc"
+  },
+  "target_id": "proposition"
+}
