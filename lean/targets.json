@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc",
-      "source": {
-        "revision": "5682e0c1afcc69eb3a741499048a5494347fc203",
-        "path": "README.md",
-        "sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478",
-        "authors": [
-          "Paul Erdős",
-          "András Sárközy"
-        ],
-        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The conjecture is the sentence beginning “Also, probably” on p. 98, with absolute constants specified in the footnote on p. 97.",
-        "prior_credit": "Erdős and Sárközy proposed the bound in 1970. The Google DeepMind prover agent produced a Lean disproof in 2026. Moritz Firsching authored the cited commit."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, put $A(N)=|A\\cap\\{1,\\ldots,N\\}|$. Is there a real constant $\\delta>0$, independent of $A$, such that for every $A$ satisfying the assumptions, $A(N)<N^{1-\\delta}$ for infinitely many $N$?",
@@ -36,7 +23,44 @@
           "title": "性质 P 序列在无穷多个截断点上的幂次节省（埃尔德什第 12 题）",
           "value": "该命题固定原猜想中对所有序列统一选取指数的量词顺序，并要求存在无穷多个截断点。形式化可验证这个命题的证明或否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N=0 在冻结目标的截点集合之外。N=1 时右端为 1。严格不等式排除等号。在同一正整数截点，两种计数仅在截点属于 A 时相差 1。δ≥1 时右端对 N≥1 至多为 1，每个无限正整数集合的计数最终至少为 1。若把 x 当实数，无界是此处的渐近含义。",
+        "correspondence": {
+          "conclusion": "存在统一的实数 δ>0，使每个满足假设的 A 的严格不等式 C_A(N)<N^(1−δ) 在无界的正整数截点上成立。Lean 用满足严格不等式及 0<N 的自然数子集的无限性表达。",
+          "correspondence": "冻结英文与中文均保留正整数截点、同一严格幂界、统一指数及每个集合各自的无界截点。原刊的严格端点与冻结稿的闭端点通过相邻整数和缩小正节省互相推出，非正初项带来的固定计数偏移同样可吸收。",
+          "definitions": "记 S_A(x)=#{ a∈A | a<x } 为印刷第 97 页严格计数，C_A(N)=|A∩{1,…,N}| 为中英文冻结稿计数。Lean 用自然数闭区间的交集、有限基数和实数强制转换实现 C_A。",
+          "hypotheses": "原刊严格递增整数序列对应其值域。冻结稿和 Lean 要求自然数集合无限且逐项正，三个不同成员排序为 a<b<c 时要求 a∤b+c。两个较大项互换保持加法及整除判定。",
+          "reviewer": "site-review-DfjJdawHL1cC3E2g39LSvfc6T5-Vq5Da0aDVlwUdbL4",
+          "scope": "来源审核覆盖 1970 年印刷第 98 页的幂次节省猜想、印刷第 97 页所需定义及固定上游第二问的否证。自然密度定理提供提问背景。",
+          "source_statement": "印刷第 98 页在性质 P 的讨论中另起一句 “Also, probably, A(x) < x^(1−c₁) for infinitely many x.”，印刷第 97 页脚注将 c₁ 约定为适当的正绝对常数。"
+        },
+        "dependencies": "原刊印刷第 97 页提供计数定义、性质 P 和正绝对常数约定，第 98 页提供所审核的猜想及例子。形式目标用 Mathlib 的自然数、实数、集合有限基数、实数幂及集合无限性。已知解答对应固定上游第 33–35、678–727、740–749 行及官方目录对该提交的登记。",
+        "domains": "A 为无限正整数集合，a、b、c、N 是自然数，N≥1，计数取有限自然数基数并嵌入实数，δ 取正实数，幂为正底的实数幂。原刊实数截点的无界读法及整数截点读法均可通过 n=⌈x⌉−1 归到冻结目标。",
+        "evidence": {
+          "audit_sha256": "8235e1c570b3bd9443aa57e20671d2076e3ff8741d0ce871c00409214e9560de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d26ce529536dd9e9c0c0195f2f881e350b804304ddde003717246a8c6f83ae6"
+        },
+        "nonvacuity": "取 A 为所有模 4 余 3 的素数的平方。若这类素数只有 p₁,…,pₖ，则 4p₁⋯pₖ−1 的某个素因子也模 4 余 3，且不在表中。若较小素数的平方整除两个较大素数平方的和，模该较小素数约去一个非零平方会得到 −1 是平方剩余。该素数模 4 余 3 时，费马小定理排除这一情形。 对该类以及任意无限正整数集合，有限初始计数不决定任意大截点的结论。固定否证还为每个候选节省给出集合见证。",
+        "preparer": "site-publication-5682e0c1afcc69eb3a741499048a5494347fc203",
+        "reviewer": "site-review-DfjJdawHL1cC3E2g39LSvfc6T5-Vq5Da0aDVlwUdbL4",
+        "source_sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478",
+        "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "András Sárközy"
+        ],
+        "locator": "Printed pp. 97–98. Property P is defined on p. 97. The conjecture is the sentence beginning “Also, probably” on p. 98, with absolute constants specified in the footnote on p. 97.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Sárközy proposed the bound in 1970. The Google DeepMind prover agent produced a Lean disproof in 2026. Moritz Firsching authored the cited commit.",
+        "revision": "5682e0c1afcc69eb3a741499048a5494347fc203",
+        "sha256": "65aacd54fd94b44a76d0a6c1af1807543ee3ae80430758d5b169494e7585e478"
+      },
+      "state": "ready",
+      "target_digest": "8773eef79b94769ee8fa13d16b6ecaa6892a141fd48586ff1ddc9a817aaf19cc"
     }
   }
 }
